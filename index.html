@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leung Cho Kiu | Digital & Event Management Portfolio</title>
+    <!-- 引入高端奢華與極簡歐風字體 -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* 奢華黑金與典雅象牙白視覺設定 */
+        :root {
+            --dark-bg: #111111;
+            --card-bg: #ffffff;
+            --text-main: #1c1c1c;
+            --text-muted: #666666;
+            --gold-accent: #C5A059;
+            --gold-light: #F7F4EE;
+            --border-color: #e5e5e5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fdfdfd;
+            color: var(--text-main);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* 01. HEADER SECTION */
+        header {
+            background-color: var(--dark-bg);
+            color: white;
+            padding: 100px 0 80px 0;
+            text-align: center;
+            border-bottom: 4px solid var(--gold-accent);
+        }
+
+        .profile-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold-accent);
+            margin-bottom: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+
+        header h2 {
+            font-size: 1.15rem;
+            font-weight: 300;
+            color: var(--gold-accent);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 35px;
+        }
+
+        header .subtitle {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1rem;
+            color: #dddddd;
+            font-weight: 300;
+        }
+
+        header .subtitle .bilingual {
+            display: block;
+            font-size: 0.9rem;
+            color: #aaaaaa;
+            margin-top: 5px;
+        }
+
+        /* 通用區塊標題 */
+        section {
+            padding: 90px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        section.dark-theme {
+            background-color: var(--dark-bg);
+            color: white;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 50px;
+            font-weight: 500;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 1px;
+            background-color: var(--gold-accent);
+            margin: 15px auto 0 auto;
+        }
+
+        /* 佈局與網格 */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2, .grid-3 { grid-template-columns: 1fr !important; }
+            header h1 { font-size: 2.5rem; }
+        }
+
+        .intro-card {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-left: 3px solid var(--gold-accent);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+        }
+
+        .intro-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        /* 項目生命週期 */
+        .lifecycle-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .lifecycle-step {
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            background-color: var(--card-bg);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.01);
+        }
+
+        .lifecycle-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--gold-accent);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        /* 專案卡片規範 */
+        .project-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .project-img-wrapper {
+            width: 100%;
+            height: 240px;
+            background-color: #eaeaea;
+            overflow: hidden;
+        }
+
+        .project-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* HR 專案：橫向滑動多圖藝廊 1-7 */
+        .hr-gallery-container {
+            width: 100%;
+            height: 240px;
+            overflow-x: auto;
+            display: flex;
+            background-color: #eaeaea;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: thin;
+        }
+        
+        .hr-gallery-container::-webkit-scrollbar {
+            height: 6px;
+        }
+        .hr-gallery-container::-webkit-scrollbar-thumb {
+            background-color: var(--gold-accent);
+            border-radius: 3px;
+        }
+
+        .hr-gallery-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            flex-shrink: 0;
+            scroll-snap-align: start;
+        }
+
+        .project-body {
+            padding: 30px;
+            flex-grow: 1;
+        }
+
+        .project-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: var(--text-main);
+            border-bottom: 1px solid var(--gold-light);
+            padding-bottom: 10px;
+        }
+
+        .lang-block {
+            margin-bottom: 15px;
+        }
+
+        .lang-block.eng {
+            font-size: 0.9rem;
+            color: var(--text-main);
+            font-weight: 400;
+        }
+
+        .lang-block.chi {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-left: 2px solid var(--gold-accent);
+            padding-left: 10px;
+        }
+
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            background-color: #f0f0f0;
+            padding: 4px 10px;
+            border-radius: 2px;
+            color: #555555;
+        }
+
+        /* 表格樣式 */
+        .table-wrapper {
+            overflow-x: auto;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.9rem;
+        }
+
+        th {
+            background-color: var(--dark-bg);
+            color: white;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        tr:hover td {
+            background-color: #fafafa;
+        }
+
+        .table-chi {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* 專底簽名檔 */
+        .quote-box {
+            background-color: var(--gold-light);
+            padding: 30px;
+            border-radius: 2px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .quote-eng {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-style: italic;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .quote-chi {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--dark-bg);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        footer p {
+            font-weight: 300;
+            margin-bottom: 8px;
+        }
+
+        footer .cta-gold {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--gold-accent);
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            border-bottom: 1px dashed var(--gold-accent);
+            padding-bottom: 2px;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: var(--gold-accent);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 01. HEADER SECTION (對齊 P1) -->
+    <header>
+        <div class="container">
+            <img src="profile.jpg" alt="Leung Cho Kiu" class="profile-img">
+            <h1>LEUNG CHO KIU</h1>
+            <h2>Showcase Portfolio</h2>
+            <div class="subtitle">
+                4+ Years Core Experience: Expert-level management in Digital & Event Management across HK and wider APAC markets.Also 8+ Years Sales Foundation: Extensive retail sectors background driving strong business empathy.
+                <span class="bilingual">具備 4 年以上數位行銷與活動管理經驗，涵蓋香港及亞洲市場。及擁有超過 8 年的零售及銷售行業經驗。</span>
+                <span style="display:block; margin-top:10px; font-size:0.95rem; color:#C5A059;">
+                </span>
+              
+            </div>
+        </div>
+    </header>
+
+    <!-- 02. PROFESSIONAL EXPERIENCE (對齊 P2) -->
+    <section id="experience" style="background-color: #fafafa;">
+        <div class="container">
+            <h2 class="section-title">Professional Experience / 職涯經歷</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Period / 期間</th>
+                            <th>Position / 職位</th>
+                            <th>Company & Location / 公司與地點</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>2018.06 - Present</strong></td>
+                            <td>Freelance Copywriter</td>
+                            <td>Go Went Gone Holiday, Remote</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2023.03 - 2026.01</strong></td>
+                            <td>Sales Associate</td>
+                            <td>Diamonds Home Furniture, Sydney</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2018.09 - 2023.02</strong></td>
+                            <td>Assistant Account Manager</td>
+                            <td>TBS Interactive Limited, Hong Kong</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2017.06 - 2018.08</strong></td>
+                            <td>Sales Associate (Part-time)</td>
+                            <td>G2000, Hong Kong</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 03. WHY ME? (對齊 P3) -->
+    <section id="why-me">
+        <div class="container">
+            <h2 class="section-title">Why Me? 為什麼選擇我</h2>
+            <div class="grid-2">
+                <div class="intro-card">
+                    <h3>Execution & Detail</h3>
+                    <p style="margin-bottom: 10px;">Adept in detailed master event timelines, rigorous SOP control, and multi-tasking under tight deadlines.</p>
+                    <p class="lang-block chi">熟練管理複雜活動流程與嚴格的 SOP 進度控制，擅長於多重任務間高效執行。</p>
+                </div>
+                <div class="intro-card" style="border-left-color: var(--dark-bg);">
+                    <h3>Stakeholder Synergy</h3>
+                    <p style="margin-bottom: 10px;">Strong interface with corporate clients, global agencies, and production vendors to ensure brand alignment.</p>
+                    <p class="lang-block chi">具備優秀的跨地域及協作能力，能與不同製作供應商及客人流暢協同。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04. PROJECT LIFECYCLE (對齊 P4) -->
+    <section id="lifecycle" style="background-color: #fafafa;">
+        <div class="container">
+            <h2 class="section-title">Project Lifecycle / 項目生命週期</h2>
+            <div class="lifecycle-container">
+                <div class="lifecycle-step">
+                    <div class="lifecycle-num">01</div>
+                    <p><strong>Concept & Budget / 定義與預算</strong></p>
+                    <p style="font-size: 0.8rem; color: #666; margin-top: 8px;">Aligning objectives with brand managers; draft budgeting and timeline boundaries.<br><span style="color:#C5A059; font-weight:500;">對接品牌策略，建立初始項目里程碑與可行性預算。</span></p>
+                </div>
+                <div class="lifecycle-step">
+                    <div class="lifecycle-num">02</div>
+                    <p><strong>Sourcing & SOP / 採購與標準化</strong></p>
+                    <p style="font-size: 0.8rem; color: #666; margin-top: 8px;">Developing critical path timeline, budget and negotiations with the vendor, and technical layout design etc.<br><span style="color:#C5A059; font-weight:500;">梳理項目執行的時間表、預算表等，開展供應商比價，制定標準運維流程 SOP。</span></p>
+                </div>
+                <div class="lifecycle-step">
+                    <div class="lifecycle-num">03</div>
+                    <p><strong>Execution & Control / 現場實施控制</strong></p>
+                    <p style="font-size: 0.8rem; color: #666; margin-top: 8px;">On-site crowd-control, hardware installation oversight, and instant troubleshooting.<br><span style="color:#C5A059; font-weight:500;">實施全場監控，統籌多媒體軟硬件聯調，把控現場安全及人流引導。</span></p>
+                </div>
+                <div class="lifecycle-step">
+                    <div class="lifecycle-num">04</div>
+                    <p><strong>Debrief & Review / 成效結案複盤</strong></p>
+                    <p style="font-size: 0.8rem; color: #666; margin-top: 8px;">Collecting feedback, verifying billing, and compiling comprehensive event report.<br><span style="color:#C5A059; font-weight:500;">整理參與數據與反饋，核算實際開支，提出優化建議。</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 05. CORE COMPETENCIES (對齊 P5) -->
+    <section id="competencies">
+        <div class="container">
+            <h2 class="section-title">Core Competencies / 核心能力</h2>
+            <div class="grid-2">
+                <div class="intro-card">
+                    <h3>Agile On-Site Crisis Management/ 現場危機處理</h3>
+                    <p class="lang-block chi" style="border:none; padding:0; color:var(--text-main);">冷靜排解現場各類軟硬件突發狀況，確保可以流暢運行。</p>
+                    <p style="font-size:0.85rem; color:var(--text-muted); margin-top:5px;">Calmly resolving sudden production/logistic issues to guarantee smoothly operations.</p>
+                </div>
+                <div class="intro-card">
+                    <h3>Digital & Tech Integration/ O2O 數位整合經驗</h3>
+                    <p class="lang-block chi" style="border:none; padding:0; color:var(--text-main);">專擅在活動中加入多媒體互動、虛擬遊戲、與 O2O 社交傳播體驗。</p>
+                    <p style="font-size:0.85rem; color:var(--text-muted); margin-top:5px;">Skilled in integrating Interactive Tables, Web3 components, and virtual gaming in event.</p>
+                </div>
+                <div class="intro-card">
+                    <h3>Cross-Border Operational Execution/ 跨地域執行力</h3>
+                    <p class="lang-block chi" style="border:none; padding:0; color:var(--text-main);">具備管理跨地域活動，精準遠端協調供應商能力。</p>
+                    <p style="font-size:0.85rem; color:var(--text-muted); margin-top:5px;">Coordinating resources and vendors remotely.</p>
+                </div>
+                <div class="intro-card">
+                    <h3>Cross-Functional Synergy/ 跨部門對接</h3>
+                    <p class="lang-block chi" style="border:none; padding:0; color:var(--text-main);">充當溝通核心，與品牌、供應商、製作公司、公司各部門等無縫對接。</p>
+                    <p style="font-size:0.85rem; color:var(--text-muted); margin-top:5px;">Linking brand marketing, vendor, production house and internal for execution without gaps.</p>
+                </div>
+            </div>
+            <div class="intro-card" style="margin-top:30px; width:100%; border-left-color:var(--dark-bg);">
+                <h3>Timeline & Budget Control / 預算與時間管控</h3>
+                <p style="font-size:0.9rem; color:var(--text-main);">Driven by meticulous planning; skilled in breaking down complex project lifecycles into strict critical paths, managing vendors' tracking nodes, and optimizing resource allocation to prevent cost overruns.</p>
+                <p class="lang-block chi" style="margin-top:10px;">以嚴謹的規劃為導向；擅長將複雜的項目生命周期拆解為嚴格的關鍵路徑，管理供應商的跟進節點，並優化資源配置以防止預算超支。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 06. SELECTED PROJECTS (對齊 P6-P9, 已刪除純數據頂部區塊) -->
+    <section id="projects" style="background-color: #fafafa;">
+        <div class="container">
+            <h2 class="section-title">Selected Projects / 精選項目案例</h2>
+            <div class="grid-3">
+                
+                <!-- Project 1: Gucci (P6) -->
+                <div class="project-card">
+                    <div class="project-img-wrapper">
+                        <img src="gucci.jpg" alt="Gucci PIN Pop-up">
+                    </div>
+                    <div class="project-body">
+                        <h3>Gucci PIN HK Pop-up</h3>
+                        <div class="lang-block eng">Designed interactive games and managed a customized dynamic name-tag photo wall, driving organic User-Generated Content (UGC) and elevating brand perception.</div>
+                        <div class="lang-block chi">把品牌快閃店設計合適的互動遊戲，並管理客製化動態名字打卡牆，成功引發社群自發性傳播，有效深化品牌影響力並提升品牌形象。</div>
+                        <div class="tag-container">
+                            <span class="tag">UGC Sharing</span>
+                            <span class="tag">Tech Vendor Mgmt</span>
+                            <span class="tag">Visual Aesthetics</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: HR Seoul (P7, 橫向滑動 hr1-hr7) -->
+                <div class="project-card">
+                    <div class="hr-gallery-container">
+                        <img src="hr1.jpg" alt="HR Zone 1">
+                        <img src="hr2.jpg" alt="HR Zone 2">
+                        <img src="hr3.jpg" alt="HR Zone 3">
+                        <img src="hr4.jpg" alt="HR Zone 4">
+                        <img src="hr5.jpg" alt="HR Zone 5">
+                        <img src="hr6.jpg" alt="HR Zone 6">
+                        <img src="hr7.jpg" alt="HR Zone 7">
+                    </div>
+                    <div class="project-body">
+                        <h3>HR Seoul "Beauty Adventure"</h3>
+                        <div class="lang-block eng">Orchestrated 7 distinct immersive zones for high-end VIPs. Translated core brand concepts into high-impact visual solutions with flawless execution.</div>
+                        <div class="lang-block chi">負責規劃與統籌活動內容體驗和互動方案，打造出 7 個體驗專區（可滑動查看），將品牌概念轉化為具視覺衝擊的互動體驗，成功引領高端嘉賓層層探索。</div>
+                        <div class="tag-container">
+                            <span class="tag">Timeline Control & Risk Mitigation</span>
+                            <span class="tag">Operational & Execution Governance</span>
+                            <span class="tag">Operational Control</span>
+                            <span class="tag">On-Site Crisis Resolution </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Lancôme (P8) -->
+                <div class="project-card">
+                    <div class="project-img-wrapper">
+                        <img src="lancome.jpg" alt="Lancôme Hainan">
+                    </div>
+                    <div class="project-body">
+                        <h3>Lancôme Hainan</h3>
+                        <div class="lang-block eng">Handled cross-border technical orchestration, ensuring seamless uptime of multimedia installations through meticulous remote monitoring and crisis assistance.</div>
+                        <div class="lang-block chi">負責品牌海外活動的多媒體互動展示桌，透過嚴密的遠端協調、部署測試與即時故障排除，確保科技體驗零中斷運作，並大幅優化差旅派遣成本。</div>
+                        <div class="tag-container">
+                            <span class="tag">Remote Operations</span>
+                            <span class="tag">Independent Problem Solving</span>
+                            <span class="tag">Virtual Training</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Market Trend (P9) -->
+            <div class="grid-2" style="margin-top: 40px;">
+                <div class="intro-card" style="background: white;">
+                    <h3>1. Market Trend & AR Innovation</h3>
+                    <p style="font-size:0.9rem;">Recognized the early surge of Instagram AR filters. Successfully proposed and executed custom filter campaigns for multiple major brands to drive reach and O2O conversion.</p>
+                    <p class="lang-block chi"><strong>趨勢洞察與商業轉化：</strong> 敏銳捕捉 Instagram AR 濾鏡的早期爆發趨勢，成功為多個指標性品牌規劃並執行客製化濾鏡行銷，精準為品牌引流。</p>
+                </div>
+                <div class="intro-card" style="background: white;">
+                    <h3>2. Connecting Generations (Pac-Man Concept)</h3>
+                    <p style="font-size:0.9rem;">Infusing the brand's philosophy into a classic "Pac-Man" style online game to leverage retro nostalgia, seamlessly bridging online engagement to offline store visits (O2O).</p>
+                    <p class="lang-block chi"><strong>經典連繫與線上線下整合：</strong> 將品牌理念融入經典「小精靈 (Pac-Man)」復古遊戲，喚起情感共鳴，完美打通線上參與至線下店鋪轉化 (O2O) 的完整體驗鏈結。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 07. CRISIS RESOLUTION CASE STUDY (對齊 P10) -->
+    <section id="crisis">
+        <div class="container">
+            <h2 class="section-title">Crisis Resolution Case / 現場危機處理實錄</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 45%;">The Crisis Event / 突發危機事件</th>
+                            <th style="width: 55%;">Strategic Resolution & Value / 應變方案與帶出價值</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <strong>Sudden Power Outage During Critical Setup</strong>
+                                <span class="table-chi">項目搭建關鍵期現場突發停電，嚴重威脅多媒體裝置的安裝調試進度。</span>
+                            </td>
+                            <td>
+                                Maintain composure and instantly established an emergency communication bridge between the on-site electrician, venue management, and the technical vendors. Arranged temporary backup power to complete the installation and test perfectly.
+                                <span class="table-chi">保持冷靜，即時與現場電工及場地負責人溝通，現場迅速調配後備電供電，確保在時限內百分之百完成安裝與聯調測試。</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Network Connection Failure 30 Mins Before Launch</strong>
+                                <span class="table-chi">開幕前最後 30 分鐘，主互動遊戲突然斷開網路連線，導致數據同步完全癱瘓。</span>
+                            </td>
+                            <td>
+                                Promptly aligned on-site IT support to trace the root cause (router failure). Immediately executed contingency plan to change to the pre-arranged on-site spare router, swiftly restoring the network.
+                                <span class="table-chi">隨即協調現場 IT 團隊排查，確認為路由器硬件故障。立刻執行應變預案，更換預先準備的備用路由器進行替換與重啟，迅速恢復網路，確保開幕活動零延誤。</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 08. SKILLS & SOFTWARE (對齊 P11) -->
+    <section id="skills" style="background-color: #fafafa;">
+        <div class="container">
+            <h2 class="section-title">Skills & Software / 專業技能與工具</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 30%;">Category / 類別</th>
+                            <th style="width: 70%;">Competencies & Software / 核心技能與熟練工具</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Project Control</strong></td>
+                            <td>MS Excel, Budget Tracking, Timeline planning</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Event Operations</strong></td>
+                            <td>Vendor management, Review Tech draw and Floor Plan layout, Helper management, SOP formulation</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Design & Tech</strong></td>
+                            <td>Adobe Illustrator / Photoshop basic skills</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Languages</strong></td>
+                            <td>English, Native Cantonese, Fluent Mandarin</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Account Management</strong></td>
+                            <td>Crisis Management, Stakeholder Management & Alignment</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- P12 簽名檔 (保留了具代表性的 30+ Completed Campaigns 專案總數，其餘卡片數據已清空) -->
+            <div class="quote-box">
+                <div style="font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--gold-accent); font-weight: 600; line-height: 1;">30+</div>
+                <div style="font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 20px;">Completed Campaigns / 已完成專案</div>
+                <div class="quote-eng">"Through personal professional skill, ensuring every innovative campaign is delivered with zero-error operational rigor."</div>
+                <div class="quote-chi">「我不只是提供技術，我是故事的翻譯者。透過專業的策劃執行能力，嚴謹的時間與預算掌控，確保每次創新方案都能零失誤完美落地。」</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 09. FOOTER & CALL TO ACTION (對齊 P13) -->
+    <footer>
+        <div class="container">
+            <p>Thank you for your consideration.</p>
+            <div class="cta-gold">期待有幸加入您的團隊</div>
+            <p style="font-size: 1.2rem; font-weight: 400; margin-top: 10px; letter-spacing: 1px;">Leung Cho Kiu (Iris)</p>
+            <p style="font-size: 0.9rem; color: #aaaaaa; margin-top: 10px;">
+                Email: <a href="mailto:irisleungwork@gmail.com">irisleungwork@gmail.com</a> &nbsp;|&nbsp; Tel: +852 6225 4728
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
